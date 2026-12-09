@@ -34,7 +34,7 @@ window.TOVA_CONFIG = {
     // Để trống "" nếu chưa bật Widget.
     discordServerId: "",
     tiktok: "https://www.tiktok.com/@tovasmp.net",
-    youtube: "https://youtube.com/@tovasmp"
+    youtube: "https://youtube.com/@tovamc_vietnam?si=iSeDUoSuEclQM4fM"
   },
 
   // 3. Nội dung cụm duy nhất: TOVA SMP
