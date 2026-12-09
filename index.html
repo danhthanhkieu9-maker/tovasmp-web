@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0908" />
+  <title>TOVASMP.NET | Máy Chủ Minecraft Sinh Tồn (SMP) Java &amp; PE</title>
+  <meta
+    name="description"
+    content="TovaSMP (tovasmp.net) — Máy chủ Minecraft Sinh Tồn (SMP) hiện đại, tối ưu mượt mà cho cả PC (Java Edition) và điện thoại (PE / Bedrock). Chợ đấu giá /ah, đặt hàng /order, kinh tế cân bằng, cộng đồng 24/7."
+  />
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="TOVASMP.NET" />
+  <meta property="og:title" content="TOVASMP.NET | Máy Chủ Minecraft Sinh Tồn (SMP)" />
+  <meta
+    property="og:description"
+    content="Trải nghiệm cụm Sinh Tồn duy nhất tối ưu 20 TPS trên cả Java &amp; PE (Bedrock). Tham gia ngay tại tovasmp.net!"
+  />
+  <meta property="og:image" content="assets/logo.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+
+  <!-- Google Fonts (Vietnamese-ready) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#trang-chu" class="brand" aria-label="TOVASMP.NET - Trang chủ">
+        <img
+          src="assets/logo.png"
+          alt="Logo TovaSMP"
+          class="brand__logo"
+          width="40"
+          height="40"
+        />
+        <span class="brand__text">
+          <span class="brand__name" data-bind="brand-name">TOVASMP</span><span class="brand__tld">.NET</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#trang-chu" class="nav-link is-active" data-nav-link="trang-chu">Trang chủ</a>
+        <a href="#cum-smp" class="nav-link" data-nav-link="cum-smp">Cụm SMP</a>
+        <a href="#huong-dan" class="nav-link" data-nav-link="huong-dan">Cách vào</a>
+        <a href="#luat-choi" class="nav-link" data-nav-link="luat-choi">Luật chơi</a>
+        <a
+          href="https://store.tovasmp.net"
+          class="nav-link nav-link--accent"
+          data-bind-href="store"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Cửa hàng
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7" />
+            <path d="M8 7h9v9" />
+          </svg>
+        </a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button
+          type="button"
+          class="btn btn--primary btn--nav-copy"
+          data-copy-ip
+          aria-label="Sao chép địa chỉ IP tovasmp.net"
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span>Sao chép IP</span>
+        </button>
+
+        <button
+          type="button"
+          class="hamburger"
+          id="menuToggle"
+          aria-label="Mở menu điều hướng"
+          aria-controls="mobileDrawer"
+          aria-expanded="false"
+        >
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="container mobile-drawer__inner">
+        <nav class="mobile-nav" aria-label="Điều hướng di động">
+          <a href="#trang-chu" class="mobile-nav__link">Trang chủ</a>
+          <a href="#cum-smp" class="mobile-nav__link">Cụm SMP</a>
+          <a href="#huong-dan" class="mobile-nav__link">Cách vào</a>
+          <a href="#luat-choi" class="mobile-nav__link">Luật chơi</a>
+          <a
+            href="https://store.tovasmp.net"
+            class="mobile-nav__link mobile-nav__link--highlight"
+            data-bind-href="store"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cửa hàng / Nạp thẻ
+          </a>
+          <a
+            href="https://discord.gg/tovasmp"
+            class="mobile-nav__link"
+            data-bind-href="discord"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cộng đồng Discord
+          </a>
+        </nav>
+
+        <button type="button" class="btn btn--primary btn--block" data-copy-ip>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span>Sao chép IP: <strong data-bind="server-ip">tovasmp.net</strong></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="trang-chu">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid-pattern"></div>
+        <div class="hero__glow-top"></div>
+        <canvas id="emberCanvas" class="hero__canvas"></canvas>
+      </div>
+
+      <div class="container hero__content">
+        <div class="status-pill" id="heroStatusPill">
+          <span class="status-dot" data-server-dot></span>
+          <span class="status-pill__text" data-server-pill-text>Đang kiểm tra trạng thái máy chủ...</span>
+          <span class="status-pill__sep" aria-hidden="true">•</span>
+          <span class="status-pill__platform" data-bind="platform-label">Java &amp; PE (Port 19132)</span>
+        </div>
+
+        <!-- Centered Floating Logo with Warm Gold-Orange Halo -->
+        <div class="hero__logo-stage">
+          <div class="hero__logo-halo" aria-hidden="true"></div>
+          <div class="hero__logo-ring" aria-hidden="true"></div>
+          <img
+            src="assets/logo.png"
+            alt="Logo máy chủ Minecraft TovaSMP"
+            class="hero__logo"
+            width="240"
+            height="240"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+
+        <h1 class="hero__title">
+          Khám Phá Thế Giới Sinh Tồn
+          <span class="text-gradient" data-bind="brand-title">TOVASMP.NET</span>
+        </h1>
+
+        <p class="hero__subtitle">
+          Máy chủ Minecraft <strong>Sinh Tồn (SMP)</strong> duy nhất được đầu tư toàn diện —
+          tối ưu 20 TPS mượt mà, kinh tế cân bằng và chơi chung liền mạch giữa
+          <strong>PC (Java)</strong> và <strong>điện thoại (PE / Bedrock)</strong>.
+        </p>
+
+        <!-- 3 Portal Status & Action Cards -->
+        <div class="portal-cards">
+          <!-- Card 1: Copy IP + Live Players -->
+          <button
+            type="button"
+            class="portal-card portal-card--ip"
+            data-copy-ip
+            aria-label="Bấm để sao chép IP máy chủ tovasmp.net"
+          >
+            <div class="portal-card__top">
+              <div class="portal-card__icon portal-card__icon--gold" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
+                </svg>
+              </div>
+              <span class="portal-card__tag">Bấm để sao chép</span>
+            </div>
+
+            <div class="portal-card__body">
+              <span class="portal-card__label">ĐỊA CHỈ MÁY CHỦ • PORT PE: <span data-bind="bedrock-port">19132</span></span>
+              <span class="portal-card__value mono" data-bind="server-ip">tovasmp.net</span>
+            </div>
+
+            <div class="portal-card__foot">
+              <span class="live-counter">
+                <span class="status-dot status-dot--sm" data-server-dot></span>
+                <span data-server-players>Đang tải số người chơi...</span>
+              </span>
+              <span class="portal-card__action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <!-- Card 2: Discord Community -->
+          <a
+            href="https://discord.gg/tovasmp"
+            class="portal-card portal-card--discord"
+            data-bind-href="discord"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="portal-card__top">
+              <div class="portal-card__icon portal-card__icon--amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+                </svg>
+              </div>
+              <span class="portal-card__tag">Cộng đồng 24/7</span>
+            </div>
+
+            <div class="portal-card__body">
+              <span class="portal-card__label">KẾT NỐI DISCORD</span>
+              <span class="portal-card__value">Discord TovaSMP</span>
+            </div>
+
+            <div class="portal-card__foot">
+              <span class="live-counter">
+                <span class="status-dot status-dot--sm status-dot--gold"></span>
+                <span id="discordStatusText">Giao lưu, sự kiện &amp; hỗ trợ</span>
+              </span>
+              <span class="portal-card__action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- Card 3: Quick Actions (Guide & Store) -->
+          <div class="portal-card portal-card--actions">
+            <div class="portal-card__top">
+              <span class="portal-card__label">BẮT ĐẦU NHANH</span>
+              <span class="portal-card__tag portal-card__tag--subtle" data-bind="version-label">1.21+ (Java &amp; Bedrock)</span>
+            </div>
+
+            <div class="portal-card__cta-stack">
+              <a href="#huong-dan" class="btn btn--secondary btn--block">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="10 8 16 12 10 16 10 8" />
+                </svg>
+                <span>Hướng dẫn vào chơi</span>
+              </a>
+
+              <a
+                href="https://store.tovasmp.net"
+                class="btn btn--primary btn--block"
+                data-bind-href="store"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                  <path d="M3 6h18" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                <span>Cửa hàng / Nạp thẻ</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SINGLE-CLUSTER SHOWCASE: TOVA SMP ==================== -->
+    <section class="section" id="cum-smp">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" id="smpBadge">CỤM DUY NHẤT • SMP</span>
+          <h2 class="section-title">
+            <span id="smpTitle">TOVA SMP</span> —
+            <span class="text-gradient" id="smpSubtitle">Sinh Tồn Đa Người Chơi</span>
+          </h2>
+          <p class="section-lead">
+            Không phân tán người chơi qua nhiều cụm rời rạc — TovaSMP dồn 100% tài nguyên tối ưu để mang lại một thế giới Sinh Tồn sống động, công bằng và bền vững nhất.
+          </p>
+        </div>
+
+        <div class="smp-showcase">
+          <!-- Left Column: Custom Minecraft Golden Sunset Voxel Banner -->
+          <div class="smp-banner">
+            <div class="smp-banner__art" aria-hidden="true">
+              <!-- Handcrafted Crisp Voxel Golden Sunset Minecraft Scene (Pure SVG) -->
+              <svg class="voxel-scene" viewBox="0 0 640 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="sunsetSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1A0F0A" />
+                    <stop offset="28%" stop-color="#4A1D08" />
+                    <stop offset="56%" stop-color="#B84308" />
+                    <stop offset="80%" stop-color="#FF8C00" />
+                    <stop offset="100%" stop-color="#FFD24C" />
+                  </linearGradient>
+                  <radialGradient id="sunGlow" cx="50%" cy="48%" r="42%">
+                    <stop offset="0%" stop-color="#FFF5B8" stop-opacity="0.95" />
+                    <stop offset="30%" stop-color="#FFBE2E" stop-opacity="0.55" />
+                    <stop offset="70%" stop-color="#FF6B00" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#FF6B00" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="sunCube" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FFF9CC" />
+                    <stop offset="55%" stop-color="#FFD000" />
+                    <stop offset="100%" stop-color="#FF8800" />
+                  </linearGradient>
+                  <linearGradient id="mountainFar" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#53230E" />
+                    <stop offset="100%" stop-color="#221009" />
+                  </linearGradient>
+                  <linearGradient id="mountainMid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#35180C" />
+                    <stop offset="100%" stop-color="#170C08" />
+                  </linearGradient>
+                  <linearGradient id="grassTop" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#9BE134" />
+                    <stop offset="100%" stop-color="#528A1B" />
+                  </linearGradient>
+                  <linearGradient id="dirtFace" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4A2B18" />
+                    <stop offset="100%" stop-color="#1E110B" />
+                  </linearGradient>
+                  <radialGradient id="torchGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFE66D" stop-opacity="0.85" />
+                    <stop offset="45%" stop-color="#FF8800" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#FF6B00" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Sky backdrop -->
+                <rect width="640" height="460" fill="url(#sunsetSky)" />
+                <rect width="640" height="460" fill="url(#sunGlow)" />
+
+                <!-- Pixel stars at upper dark sky -->
+                <g fill="#FFE8A3" opacity="0.7">
+                  <rect x="64" y="34" width="4" height="4" />
+                  <rect x="138" y="62" width="3" height="3" />
+                  <rect x="218" y="28" width="4" height="4" />
+                  <rect x="430" y="38" width="4" height="4" />
+                  <rect x="520" y="54" width="3" height="3" />
+                  <rect x="582" y="32" width="4" height="4" />
+                  <rect x="364" y="22" width="3" height="3" />
+                </g>
+
+                <!-- Minecraft Square Sun -->
+                <rect x="268" y="138" width="104" height="104" fill="#FFE066" opacity="0.24" />
+                <rect x="282" y="152" width="76" height="76" fill="url(#sunCube)" />
+                <rect x="292" y="162" width="56" height="56" fill="#FFF9D6" opacity="0.45" />
+
+                <!-- Blocky Sunset Clouds -->
+                <g opacity="0.85">
+                  <rect x="42" y="116" width="128" height="18" fill="#FF9F38" opacity="0.35" />
+                  <rect x="66" y="104" width="82" height="14" fill="#FFD26A" opacity="0.4" />
+                  <rect x="444" y="96" width="152" height="20" fill="#FF9F38" opacity="0.32" />
+                  <rect x="478" y="84" width="94" height="14" fill="#FFD26A" opacity="0.38" />
+                  <rect x="164" y="182" width="76" height="12" fill="#FFE07D" opacity="0.3" />
+                  <rect x="412" y="172" width="88" height="12" fill="#FFE07D" opacity="0.28" />
+                </g>
+
+                <!-- Distant Voxel Mountain Ridge -->
+                <path
+                  d="M0 300 H44 V268 H88 V236 H132 V252 H176 V276 H224 V292 H396 V268 H444 V232 H492 V204 H540 V236 H592 V264 H640 V460 H0 Z"
+                  fill="url(#mountainFar)"
+                />
+                <!-- Sunlight rim highlights on distant peaks -->
+                <g fill="#FF9924" opacity="0.45">
+                  <rect x="88" y="236" width="44" height="5" />
+                  <rect x="492" y="204" width="48" height="5" />
+                  <rect x="444" y="232" width="48" height="4" />
+                </g>
+
+                <!-- Midground Voxel Hills & Silhouette Outpost -->
+                <path
+                  d="M0 332 H64 V308 H128 V288 H192 V316 H260 V336 H364 V304 H428 V280 H508 V312 H576 V328 H640 V460 H0 Z"
+                  fill="url(#mountainMid)"
+                />
+
+                <!-- Cozy Minecraft Timber Cabin Silhouette on Right Ridge -->
+                <g transform="translate(428, 224)">
+                  <!-- Roof stepped blocks -->
+                  <rect x="-8" y="16" width="76" height="10" fill="#21120B" />
+                  <rect x="2" y="6" width="56" height="10" fill="#2A160D" />
+                  <rect x="14" y="-4" width="32" height="10" fill="#351C10" />
+                  <!-- Chimney -->
+                  <rect x="46" y="-12" width="10" height="22" fill="#2B1810" />
+                  <!-- Walls -->
+                  <rect x="4" y="26" width="52" height="34" fill="#1C100A" />
+                  <!-- Glowing warm windows -->
+                  <rect x="12" y="34" width="14" height="14" fill="#FFAA1D" />
+                  <rect x="14" y="36" width="10" height="10" fill="#FFF199" />
+                  <rect x="34" y="34" width="14" height="14" fill="#FFAA1D" />
+                  <rect x="36" y="36" width="10" height="10" fill="#FFF199" />
+                  <!-- Smoke pixels -->
+                  <rect x="48" y="-24" width="7" height="7" fill="#FFD384" opacity="0.35" />
+                  <rect x="54" y="-36" width="9" height="9" fill="#FFD384" opacity="0.22" />
+                </g>
+
+                <!-- Pixel Trees on Left Ridge -->
+                <g transform="translate(92, 232)">
+                  <rect x="18" y="32" width="12" height="32" fill="#23120A" />
+                  <rect x="4" y="14" width="40" height="24" fill="#1E2C12" />
+                  <rect x="10" y="0" width="28" height="16" fill="#2C4219" />
+                  <rect x="10" y="0" width="28" height="4" fill="#92C932" opacity="0.45" />
+                </g>
+                <g transform="translate(154, 248)">
+                  <rect x="14" y="24" width="10" height="26" fill="#1E1009" />
+                  <rect x="2" y="10" width="34" height="18" fill="#192510" />
+                  <rect x="8" y="0" width="22" height="12" fill="#243716" />
+                </g>
+
+                <!-- Foreground Voxel Grass & Basalt Terrain -->
+                <g>
+                  <!-- Left Cliff -->
+                  <rect x="0" y="348" width="220" height="112" fill="url(#dirtFace)" />
+                  <rect x="0" y="348" width="220" height="16" fill="url(#grassTop)" />
+                  <rect x="16" y="364" width="24" height="8" fill="#528A1B" />
+                  <rect x="76" y="364" width="32" height="10" fill="#467816" />
+                  <rect x="152" y="364" width="28" height="8" fill="#528A1B" />
+
+                  <!-- Center Valley Path -->
+                  <rect x="220" y="372" width="208" height="88" fill="#18100C" />
+                  <rect x="220" y="372" width="208" height="12" fill="#6AA825" />
+
+                  <!-- Right Cliff -->
+                  <rect x="428" y="340" width="212" height="120" fill="url(#dirtFace)" />
+                  <rect x="428" y="340" width="212" height="16" fill="url(#grassTop)" />
+                  <rect x="456" y="356" width="28" height="9" fill="#528A1B" />
+                  <rect x="528" y="356" width="36" height="8" fill="#467816" />
+
+                  <!-- Voxel Stone Accents -->
+                  <rect x="40" y="392" width="34" height="28" fill="#2C221D" />
+                  <rect x="40" y="392" width="34" height="5" fill="#4B3B33" />
+                  <rect x="536" y="384" width="44" height="32" fill="#2C221D" />
+                  <rect x="536" y="384" width="44" height="5" fill="#4B3B33" />
+                </g>
+
+                <!-- Glowing Torches on Foreground Cliffs -->
+                <g transform="translate(182, 314)">
+                  <circle cx="5" cy="6" r="42" fill="url(#torchGlow)" />
+                  <rect x="2" y="10" width="6" height="24" fill="#6E4423" />
+                  <rect x="1" y="4" width="8" height="8" fill="#FF7B00" />
+                  <rect x="2" y="2" width="6" height="6" fill="#FFF380" />
+                </g>
+                <g transform="translate(454, 306)">
+                  <circle cx="5" cy="6" r="42" fill="url(#torchGlow)" />
+                  <rect x="2" y="10" width="6" height="24" fill="#6E4423" />
+                  <rect x="1" y="4" width="8" height="8" fill="#FF7B00" />
+                  <rect x="2" y="2" width="6" height="6" fill="#FFF380" />
+                </g>
+
+                <!-- Campfire in Center Valley -->
+                <g transform="translate(300, 354)">
+                  <circle cx="20" cy="8" r="56" fill="url(#torchGlow)" />
+                  <rect x="4" y="14" width="32" height="7" fill="#5C361B" />
+                  <rect x="10" y="10" width="20" height="6" fill="#7D4925" />
+                  <rect x="12" y="0" width="16" height="12" fill="#FF6B00" />
+                  <rect x="15" y="-6" width="10" height="12" fill="#FFD000" />
+                  <rect x="17" y="-2" width="6" height="6" fill="#FFFCE0" />
+                </g>
+
+                <!-- Floating Gold Embers inside Banner -->
+                <g fill="#FFD54F">
+                  <rect x="242" y="276" width="5" height="5" opacity="0.85" />
+                  <rect x="334" y="294" width="4" height="4" opacity="0.9" />
+                  <rect x="386" y="264" width="5" height="5" opacity="0.7" />
+                  <rect x="196" y="254" width="4" height="4" opacity="0.75" />
+                  <rect x="476" y="260" width="4" height="4" opacity="0.8" />
+                  <rect x="316" y="242" width="3" height="3" opacity="0.95" />
+                </g>
+
+                <!-- Bottom dark vignette for legible HUD overlay -->
+                <rect x="0" y="280" width="640" height="180" fill="url(#mountainMid)" opacity="0.45" />
+              </svg>
+            </div>
+
+            <!-- Banner Top HUD Badges -->
+            <div class="smp-banner__top">
+              <span class="badge badge--online" id="smpStatusBadge">
+                <span class="status-dot status-dot--sm" data-server-dot></span>
+                <span data-server-status-label>ONLINE</span>
+              </span>
+              <span class="badge badge--gold">SINH TỒN • SMP</span>
+            </div>
+
+            <!-- Banner Bottom Glassmorphic Specs Strip -->
+            <div class="smp-banner__hud">
+              <div class="smp-banner__headline">
+                <img src="assets/logo.png" alt="" class="smp-banner__mini-logo" width="46" height="46" aria-hidden="true" />
+                <div>
+                  <h3 class="smp-banner__title">TOVA SMP</h3>
+                  <p class="smp-banner__sub">Thế giới Sinh Tồn duy nhất • Hoạt động 24/7</p>
+                </div>
+              </div>
+
+              <div class="smp-specs">
+                <div class="smp-spec">
+                  <span class="smp-spec__k">Phiên bản</span>
+                  <span class="smp-spec__v" data-bind="version-label">1.21+ (Java &amp; Bedrock)</span>
+                </div>
+                <div class="smp-spec">
+                  <span class="smp-spec__k">Nền tảng</span>
+                  <span class="smp-spec__v" data-bind="platform-label">Java &amp; PE (Bedrock)</span>
+                </div>
+                <div class="smp-spec">
+                  <span class="smp-spec__k">Trực tuyến</span>
+                  <span class="smp-spec__v" data-server-players-short>Đang tải...</span>
+                </div>
+                <div class="smp-spec">
+                  <span class="smp-spec__k">Địa chỉ IP</span>
+                  <button type="button" class="smp-spec__copy mono" data-copy-ip>
+                    <span data-bind="server-ip">tovasmp.net</span>
+                    <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Intro + 6 Standout SMP Features -->
+          <div class="smp-details">
+            <div class="smp-details__intro">
+              <h3 class="smp-details__heading">Trải nghiệm Sinh Tồn trọn vẹn từng khung hình</h3>
+              <p class="smp-details__desc" id="smpDescription">
+                Toàn bộ tài nguyên phần cứng và tâm huyết phát triển của TovaSMP được dồn trọn cho một cụm Sinh Tồn duy nhất — nơi mọi người chơi PC lẫn điện thoại cùng xây dựng, giao thương và chinh phục thử thách trong một cộng đồng gắn kết.
+              </p>
+            </div>
+
+            <div class="feature-grid" id="smpFeatureGrid">
+              <!-- Populated dynamically from js/config.js (fallback markup also provided) -->
+              <article class="feature-card">
+                <div class="feature-card__icon" aria-hidden="true">🔥</div>
+                <div>
+                  <h4 class="feature-card__title">Sinh tồn thuần chất &amp; tối ưu mượt mà</h4>
+                  <p class="feature-card__desc">Vận hành ổn định 20 TPS trên hạ tầng hiệu năng cao, không giật lag kể cả khi đông người.</p>
+                </div>
+              </article>
+              <article class="feature-card">
+                <div class="feature-card__icon" aria-hidden="true">⚖️</div>
+                <div>
+                  <h4 class="feature-card__title">Chợ Đấu Giá (/ah) &amp; Đặt Hàng (/order)</h4>
+                  <p class="feature-card__desc">Giao dịch tự do, minh bạch với bộ lọc thông minh và cơ chế kiểm duyệt chống gian lận/dupe.</p>
+                </div>
+              </article>
+              <article class="feature-card">
+                <div class="feature-card__icon" aria-hidden="true">🪙</div>
+                <div>
+                  <h4 class="feature-card__title">Hệ thống Kinh Tế, Shop &amp; CoinShop</h4>
+                  <p class="feature-card__desc">Cày cuốc công bằng, shop đa dạng và nền kinh tế cân bằng chặt chẽ.</p>
+                </div>
+              </article>
+              <article class="feature-card">
+                <div class="feature-card__icon" aria-hidden="true">📱</div>
+                <div>
+                  <h4 class="feature-card__title">Hỗ trợ đa nền tảng Java &amp; PE (Bedrock)</h4>
+                  <p class="feature-card__desc">Chơi chung mượt mà giữa PC và điện thoại trong cùng thế giới TovaSMP.</p>
+                </div>
+              </article>
+              <article class="feature-card">
+                <div class="feature-card__icon" aria-hidden="true">✨</div>
+                <div>
+                  <h4 class="feature-card__title">Menu tương tác trực quan &amp; Sự kiện định kỳ</h4>
+                  <p class="feature-card__desc">GUI trực quan dễ làm quen cho người chơi mới kèm chuỗi sự kiện cuối tuần hấp dẫn.</p>
+                </div>
+              </article>
+              <article class="feature-card">
+                <div class="feature-card__icon" aria-hidden="true">🛡️</div>
+                <div>
+                  <h4 class="feature-card__title">Hệ thống Anti-Cheat &amp; Bảo vệ tài khoản</h4>
+                  <p class="feature-card__desc">Giữ vững môi trường sinh tồn và PvP công bằng, an toàn cho mọi thành viên.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO JOIN (JAVA vs PE/BEDROCK) ==================== -->
+    <section class="section section--elevated" id="huong-dan">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">CHỈ MẤT 30 GIÂY</span>
+          <h2 class="section-title">Hướng dẫn tham gia <span class="text-gradient">TovaSMP</span></h2>
+          <p class="section-lead">
+            Chọn nền tảng bạn đang sử dụng để xem địa chỉ kết nối chuẩn xác và các bước vào máy chủ nhanh nhất.
+          </p>
+        </div>
+
+        <div class="join-panel">
+          <!-- Platform Switcher Tabs -->
+          <div class="platform-tabs" role="tablist" aria-label="Chọn nền tảng Minecraft">
+            <button
+              type="button"
+              class="platform-tab is-active"
+              role="tab"
+              id="tab-java"
+              aria-selected="true"
+              aria-controls="panel-java"
+              data-tab-target="java"
+            >
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+              <span>PC (Java Edition)</span>
+            </button>
+
+            <button
+              type="button"
+              class="platform-tab"
+              role="tab"
+              id="tab-bedrock"
+              aria-selected="false"
+              aria-controls="panel-bedrock"
+              data-tab-target="bedrock"
+            >
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+              <span>Điện thoại (PE / Bedrock)</span>
+            </button>
+          </div>
+
+          <!-- Tab Panel 1: PC (Java Edition) -->
+          <div
+            class="tab-panel is-active"
+            role="tabpanel"
+            id="panel-java"
+            aria-labelledby="tab-java"
+            data-tab-panel="java"
+          >
+            <div class="connect-box">
+              <div class="connect-field">
+                <span class="connect-field__label">ĐỊA CHỈ MÁY CHỦ (SERVER ADDRESS)</span>
+                <div class="connect-field__row">
+                  <code class="connect-field__code" data-bind="server-ip">tovasmp.net</code>
+                  <button type="button" class="btn btn--primary btn--sm" data-copy-ip>
+                    <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span>Sao chép IP</span>
+                  </button>
+                </div>
+              </div>
+              <div class="connect-meta">
+                <span>Tên gợi ý: <strong>TovaSMP</strong></span>
+                <span>•</span>
+                <span>Phiên bản: <strong data-bind="version-label">1.21+ (Java &amp; Bedrock)</strong></span>
+              </div>
+            </div>
+
+            <ol class="steps-grid">
+              <li class="step-card">
+                <span class="step-card__num">01</span>
+                <h3 class="step-card__title">Vào mục Multiplayer</h3>
+                <p class="step-card__desc">
+                  Mở game <strong>Minecraft Java Edition</strong> trên máy tính, tại màn hình chính chọn mục
+                  <strong>Multiplayer (Chơi mạng)</strong>.
+                </p>
+              </li>
+
+              <li class="step-card">
+                <span class="step-card__num">02</span>
+                <h3 class="step-card__title">Chọn Add Server</h3>
+                <p class="step-card__desc">
+                  Bấm <strong>Add Server (Thêm máy chủ)</strong>, đặt tên <code>TovaSMP</code> và dán địa chỉ
+                  <code data-bind="server-ip">tovasmp.net</code> vào ô Server Address.
+                </p>
+              </li>
+
+              <li class="step-card">
+                <span class="step-card__num">03</span>
+                <h3 class="step-card__title">Bấm Join &amp; Sinh Tồn</h3>
+                <p class="step-card__desc">
+                  Nhấn <strong>Done (Hoàn tất)</strong> rồi chọn <strong>Join Server</strong> để bước vào thế giới Sinh Tồn TovaSMP ngay lập tức!
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Tab Panel 2: PE / Bedrock Edition -->
+          <div
+            class="tab-panel"
+            role="tabpanel"
+            id="panel-bedrock"
+            aria-labelledby="tab-bedrock"
+            data-tab-panel="bedrock"
+            hidden
+          >
+            <div class="connect-box connect-box--bedrock">
+              <div class="connect-fields-pair">
+                <div class="connect-field">
+                  <span class="connect-field__label">ĐỊA CHỈ (SERVER ADDRESS)</span>
+                  <div class="connect-field__row">
+                    <code class="connect-field__code" data-bind="server-ip">tovasmp.net</code>
+                    <button type="button" class="btn btn--primary btn--sm" data-copy-ip>
+                      <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
+                      <span>Copy IP</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="connect-field">
+                  <span class="connect-field__label">CỔNG (PORT)</span>
+                  <div class="connect-field__row">
+                    <code class="connect-field__code" data-bind="bedrock-port">19132</code>
+                    <button type="button" class="btn btn--secondary btn--sm" data-copy-port>
+                      <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
+                      <span>Copy Port</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bedrock-quicklaunch">
+                <a
+                  href="minecraft://?addExternalServer=TovaSMP|tovasmp.net:19132"
+                  class="btn btn--primary btn--launch"
+                  id="bedrockQuickLaunch"
+                >
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                  </svg>
+                  <span>Mở Minecraft PE &amp; Thêm máy chủ tự động</span>
+                </a>
+                <span class="bedrock-quicklaunch__note">
+                  Tự động mở ứng dụng Minecraft Bedrock trên điện thoại và lưu sẵn <strong>TovaSMP</strong>.
+                </span>
+              </div>
+            </div>
+
+            <ol class="steps-grid">
+              <li class="step-card">
+                <span class="step-card__num">01</span>
+                <h3 class="step-card__title">Mở mục Servers</h3>
+                <p class="step-card__desc">
+                  Khởi động <strong>Minecraft PE / Bedrock</strong>, nhấn <strong>Play (Chơi)</strong> rồi chuyển sang thẻ <strong>Servers (Máy chủ)</strong>.
+                </p>
+              </li>
+
+              <li class="step-card">
+                <span class="step-card__num">02</span>
+                <h3 class="step-card__title">Nhập IP &amp; Port 19132</h3>
+                <p class="step-card__desc">
+                  Kéo xuống chọn <strong>Add Server</strong>, điền Tên <code>TovaSMP</code>, Địa chỉ
+                  <code data-bind="server-ip">tovasmp.net</code> và Port <code data-bind="bedrock-port">19132</code>.
+                </p>
+              </li>
+
+              <li class="step-card">
+                <span class="step-card__num">03</span>
+                <h3 class="step-card__title">Lưu &amp; Vào chơi ngay</h3>
+                <p class="step-card__desc">
+                  Nhấn <strong>Save (Lưu)</strong> rồi chọn <strong>Join Server</strong> — hoặc dùng ngay nút mở tự động ở khung trên cho tiện!
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RULES & FAQ ACCORDION ==================== -->
+    <section class="section" id="luat-choi">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">CỘNG ĐỒNG VĂN MINH &amp; HỖ TRỢ</span>
+          <h2 class="section-title">Luật chơi &amp; <span class="text-gradient">Câu hỏi thường gặp</span></h2>
+          <p class="section-lead">
+            Nắm rõ 4 nguyên tắc cốt lõi để cùng xây dựng môi trường sinh tồn công bằng và xem nhanh giải đáp cho người chơi mới.
+          </p>
+        </div>
+
+        <div class="rules-faq-grid">
+          <!-- Rules Column -->
+          <div class="rules-col">
+            <div class="col-header">
+              <div class="col-header__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="col-header__title">Nội quy máy chủ</h3>
+                <p class="col-header__sub">Áp dụng chung cho toàn bộ thành viên TovaSMP</p>
+              </div>
+            </div>
+
+            <div class="rules-list" id="rulesList">
+              <!-- Populated dynamically from js/config.js -->
+            </div>
+
+            <div class="rules-notice">
+              <svg class="icon-md rules-notice__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <p>
+                Vi phạm nội quy có thể bị <strong>Mute, Kick hoặc Khóa tài khoản</strong> tùy mức độ. Cần tố cáo hoặc khiếu nại? Hãy mở Ticket tại
+                <a href="https://discord.gg/tovasmp" data-bind-href="discord" target="_blank" rel="noopener noreferrer">Discord TovaSMP</a>.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ Accordion Column -->
+          <div class="faq-col">
+            <div class="col-header">
+              <div class="col-header__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="col-header__title">Câu hỏi thường gặp</h3>
+                <p class="col-header__sub">Bấm vào từng câu hỏi để xem hướng dẫn chi tiết</p>
+              </div>
+            </div>
+
+            <div class="faq-list" id="faqList">
+              <!-- Populated dynamically from js/config.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand-col">
+          <a href="#trang-chu" class="brand brand--footer">
+            <img src="assets/logo.png" alt="Logo TovaSMP" class="brand__logo" width="38" height="38" />
+            <span class="brand__text">
+              <span class="brand__name" data-bind="brand-name">TOVASMP</span><span class="brand__tld">.NET</span>
+            </span>
+          </a>
+          <p class="footer__desc">
+            Máy chủ Minecraft Sinh Tồn (SMP) thế hệ mới hỗ trợ đa nền tảng Java &amp; PE (Bedrock).
+            Kết nối ngay qua địa chỉ <code data-bind="server-ip">tovasmp.net</code>!
+          </p>
+        </div>
+
+        <div class="footer__links-col">
+          <h4 class="footer__heading">Điều hướng</h4>
+          <ul class="footer__nav">
+            <li><a href="#trang-chu">Trang chủ</a></li>
+            <li><a href="#cum-smp">Cụm SMP</a></li>
+            <li><a href="#huong-dan">Hướng dẫn vào chơi</a></li>
+            <li><a href="#luat-choi">Luật chơi &amp; FAQ</a></li>
+            <li>
+              <a href="https://store.tovasmp.net" data-bind-href="store" target="_blank" rel="noopener noreferrer">
+                Cửa hàng / Nạp thẻ
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__social-col">
+          <h4 class="footer__heading">Mạng xã hội</h4>
+          <p class="footer__social-note">Theo dõi sự kiện, cập nhật bản vá và nhận mã quà tặng mới nhất.</p>
+          <div class="social-grid">
+            <a
+              href="https://discord.gg/tovasmp"
+              class="social-btn"
+              data-social="discord"
+              data-bind-href="discord"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Discord TovaSMP"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+              </svg>
+              <span>Discord</span>
+            </a>
+
+            <a
+              href="https://tiktok.com/@tovasmp"
+              class="social-btn"
+              data-social="tiktok"
+              data-bind-href="tiktok"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok TovaSMP"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .593.057.87.17V9.4a6.33 6.33 0 0 0-.87-.06A6.34 6.34 0 0 0 3.13 15.7a6.34 6.34 0 0 0 10.86 4.43A6.28 6.28 0 0 0 15.82 15.7V8.78a8.28 8.28 0 0 0 4.77 1.52V6.86a4.82 4.82 0 0 1-1-.17z" />
+              </svg>
+              <span>TikTok</span>
+            </a>
+
+            <a
+              href="https://youtube.com/@tovasmp"
+              class="social-btn"
+              data-social="youtube"
+              data-bind-href="youtube"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube TovaSMP"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 TovaSMP.NET. Bảo lưu mọi quyền.</p>
+        <p class="footer__disclaimer">
+          Không phải sản phẩm chính thức của Minecraft. Không được phê duyệt bởi hoặc liên kết với Mojang Studios hay Microsoft.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
