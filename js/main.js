@@ -611,10 +611,10 @@
     if (!ctx) return;
 
     const palette = [
-      "rgba(255, 224, 71, ",
-      "rgba(255, 183, 3, ",
+      "rgba(245, 158, 11, ",
       "rgba(255, 136, 0, ",
-      "rgba(255, 107, 0, "
+      "rgba(234, 88, 12, ",
+      "rgba(217, 119, 6, "
     ];
 
     let width = 0;
