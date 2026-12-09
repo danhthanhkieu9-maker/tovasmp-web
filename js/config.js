@@ -33,7 +33,7 @@ window.TOVA_CONFIG = {
     // Bật tại Discord: Server Settings -> Widget -> Enable Server Widget -> Copy Server ID.
     // Để trống "" nếu chưa bật Widget.
     discordServerId: "",
-    tiktok: "https://tiktok.com/@tovasmp",
+    tiktok: "https://www.tiktok.com/@tovasmp.net",
     youtube: "https://youtube.com/@tovasmp"
   },
 
